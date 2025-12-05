@@ -1,6 +1,15 @@
 import streamlit as st
 
-st.subheader("🥊b-monアナライザ")
+# ページ設定
+st.set_page_config(
+    page_title="b-mon分析アプリ",  # タイトル
+    page_icon="🥊",   # アイコン（絵文字）
+    layout="centered",   # レイアウト
+    initial_sidebar_state="expanded"  # サイドバーの初期状態
+)
+
+# トップ画面
+st.subheader("🥊&nbsp;b-mon分析アプリ")
 st.write("これはb-monsterの記録を可視化するアプリです。")
 st.write("受講結果を登録して自分の受講傾向を分析しましょう。")
 st.write("ページ構成は以下のようになっています。")
