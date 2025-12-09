@@ -9,7 +9,7 @@ st.set_page_config(
 )
 
 # トップ画面
-st.subheader("🥊&nbsp;b-mon分析アプリ")
+st.subheader("🥊&emsp;b-mon分析アプリ")
 st.write("これはb-monsterの記録を可視化するアプリです。")
 st.write("受講結果を登録して自分の受講傾向を分析しましょう。")
 st.write("ページ構成は以下のようになっています。")
