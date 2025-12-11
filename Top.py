@@ -1,6 +1,6 @@
 import streamlit as st
 
-# ページ設定
+# ========== ページ基本設定 ==========
 st.set_page_config(
     page_title="b-mon分析アプリ",  # タイトル
     page_icon="🥊",   # アイコン（絵文字）
@@ -8,19 +8,42 @@ st.set_page_config(
     initial_sidebar_state="expanded"  # サイドバーの初期状態
 )
 
-# トップ画面
-st.subheader("🥊&emsp;b-mon分析アプリ")
+# ========== 各ページ共通ヘッダー・フッター ==========
+def render_header():
+    st.subheader("🥊&nbsp;b-mon分析アプリ")
+    
+def render_footer():
+    st.divider()
+    st.caption("© 2025 b-mon Analyzer")
+
+# ========== ページ一覧 ==========
+PAGES_INFO = [
+    ("Top", "トップページ（このページ）"),
+    ("page 1", "登録・編集・削除画面のページ"),
+    ("page 2", "記録一覧の表示ページ"),
+    ("page 3", "受講傾向の分析結果の表示ページ")
+]
+
+# ========== 更新履歴 ==========
+UPDATE_HISTORY = [
+    ("2025.12.01", "公開しました。"),
+    ("2025.12.03", "登録した記録が保存されない不具合を修正しました。")
+]
+
+# ========== 画面UI ==========
+render_header()
 st.write("これはb-monsterの記録を可視化するアプリです。")
 st.write("受講結果を登録して自分の受講傾向を分析しましょう。")
 st.write("ページ構成は以下のようになっています。")
 st.divider()
-st.write("Top : トップページ（このページ）")
-st.write("page 1 : 登録・編集・削除画面のページ")
-st.write("page 2 : 記録一覧の表示ページ")
-st.write("page 3 : 受講傾向の分析結果の表示ページ")
+
+for page, desc in PAGES_INFO:
+    st.write(f"{page} : {desc}")
+    
 st.divider()
 st.subheader("更新履歴")
-st.write("2025.12.01&emsp;公開しました。")
-st.write("2025.12.03&emsp;登録した記録が保存されない不具合を修正しました。")
-st.divider()
-st.caption("© 2025 b-mon Analyzer")
+
+for date, msg in UPDATE_HISTORY:
+    st.write(f"{date}　{msg}")
+
+render_footer()

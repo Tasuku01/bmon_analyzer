@@ -2,29 +2,14 @@ import streamlit as st
 import pandas as pd
 import datetime
 import time
-import gspread
-from google.oauth2.service_account import Credentials
+from Top import render_header, render_footer
+from configs import studios, times, performers, performers_shinjuku, programs, levels, intensities, get_worksheet
+from app import get_next_id
 
 ##########################
 # スプレッドシート 読み込み
 ##########################
-
-#スコープ設定
-SCOPES = [
-    "https://www.googleapis.com/auth/spreadsheets",
-    "https://www.googleapis.com/auth/drive",
-]
-
-# streamlit の secretsから読み込み
-credentials = Credentials.from_service_account_info(
-    st.secrets["gcp_service_account"],
-    scopes=SCOPES
-)
-
-gc = gspread.authorize(credentials)
-# スプレッドシートID（変更しない）
-SPREADSHEET_KEY = "1utBbmZARc4NW84Kl5bC8afWeIxt0g4rC3jbQJniLH28"
-worksheet = gc.open_by_key(SPREADSHEET_KEY).worksheet("record_list")
+worksheet = get_worksheet()
 
 # シート読み込み
 if "df" not in st.session_state:
@@ -34,30 +19,9 @@ if "df" not in st.session_state:
 df = st.session_state.df
 
 #######################
-#　変数定義
-#######################
-studios = ["GINZA", "OMOTESANDO", "EBISU", "SHINJUKU", "IKEBUKURO", "UMEDA", "NAGOYA"]
-times = ["07:00-07:45", "08:15-09:10", "09:50-10:45", "11:25-12:20", "12:50-13:45",
-         "14:15-15:10", "15:40-16:35", "17:05-18:00", "18:30-19:25", "19:55-20:50", "21:20-22:15"]
-performers = ["ACE", "JELLENA", "KAORI", "KATE", "Lilly", "RAMI", "YUUHI", "SATSUKI", "TOA", "other"]
-performers_shinjuku = ["DIO", "IRU", "KALN", "Kenny", "Seri", "Zero", "other"]
-programs = ["MIX1", "MIX2", "MIX3", "MIX4", "MIX5", "MIX0","k-pop", "k-pop2", "k-pop3", "k-pop4", "EDM1", "EDM2", "EDM0", "HARD", "HOUSE1", "Ad live", "Lite", "other"]
-levels = ["★" * i for i in range(6)]
-intensities = levels
-
-# スプレッドシートのIdのカラムに自動採番する関数
-def get_next_id(df):
-    if df.empty:
-        return 1
-    existing_ids = set(int(x) for x in df["Id"])
-    i = 1
-    while i in existing_ids:
-        i += 1
-    return i
-
-#######################
 #　登録フォーム
 #######################
+render_header()
 
 st.subheader("登録画面")
 with st.expander("登録フォーム", expanded=False):
@@ -146,7 +110,7 @@ with st.expander("編集・削除フォーム", expanded=False):
     Id_list = sorted(df[df["Date"] == selected_date]["Id"].unique(), reverse=True)
     selected_Id = st.selectbox("編集する Id を選んでください", Id_list, key="edit_select_id")
 
-    # --- ID + Date の複合キーでレコード取得 ---
+    #  ID + Date の複合キーでレコード取得 
     target_df = df[(df["Date"] == selected_date) & (df["Id"] == selected_Id)]
     if target_df.empty:
         st.error("該当する記録が見つかりません。")
@@ -208,4 +172,4 @@ with st.expander("編集・削除フォーム", expanded=False):
         time.sleep(1)
         st.rerun()
     
-st.caption("© 2025 b-mon Analyzer")
+render_footer()

@@ -1,27 +1,12 @@
 import pandas as pd
 import streamlit as st
-import gspread
-from google.oauth2.service_account import Credentials
+from Top import render_header, render_footer
+from configs import get_worksheet
 
 ##########################
 # スプレッドシート 読み込み
 ##########################
-
-# スコープ設定
-SCOPES = [
-    "https://www.googleapis.com/auth/spreadsheets",
-    "https://www.googleapis.com/auth/drive",
-]
-
-# streamlit の secrets から読み込み
-credentials = Credentials.from_service_account_info(
-    st.secrets["gcp_service_account"],
-    scopes=SCOPES
-)
-
-gc = gspread.authorize(credentials)
-SPREADSHEET_KEY = "1utBbmZARc4NW84Kl5bC8afWeIxt0g4rC3jbQJniLH28"
-worksheet = gc.open_by_key(SPREADSHEET_KEY).worksheet("record_list")
+worksheet = get_worksheet()
 
 # スプレッドシートから全データ取得
 records = worksheet.get_all_records()
@@ -34,7 +19,6 @@ else:
     # 列名を標準化（前後スペース削除、全角→半角など必要に応じて）
     df.columns = [col.strip() for col in df.columns]
 
-
 if df.empty:
     st.warning("データがありません。")
     st.stop()
@@ -44,7 +28,6 @@ df["Date"] = df["Date"].astype(str)
 df["Time"] = df["Time"].astype(str)
 
 # 年・月の集計は内部用（一覧表示には含めない）
-
 # 月別の受講回数集計
 monthly_counts = (
     df.groupby([df["Date"].str.slice(0, 4).astype(int).rename("Year"),
@@ -52,8 +35,10 @@ monthly_counts = (
     ["Id"].count()
     .reset_index(name="Count")
 )
+
 # 年別総受講回数
 total_by_year = monthly_counts.groupby("Year")["Count"].sum().reset_index()
+
 # 最新月の情報
 latest_row = monthly_counts.iloc[-1]
 latest_month = {
@@ -62,8 +47,12 @@ latest_month = {
     "Count": int(latest_row["Count"])
 }
 
+# ========== 画面UI ==========
+render_header()
+
 st.write("トレーニング記録を確認しましょう。")
 st.markdown("### 📊 概要情報")
+
 col1, col2, col3 = st.columns(3)
 
 # データが0件、または統計情報が無い場合は早期表示
@@ -90,5 +79,4 @@ else:
     except Exception:
         st.dataframe(df)
     
-st.divider()
-st.caption("© 2025 b-mon Analyzer")
+render_footer()

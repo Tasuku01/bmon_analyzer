@@ -2,6 +2,7 @@ import streamlit as st
 import matplotlib.pyplot as plt
 import seaborn as sns
 from app import load_data
+from Top import render_header, render_footer
 
 # データを毎回読み込む
 data = load_data()
@@ -12,13 +13,16 @@ total_by_year = data["total_by_year"]
 heatmap_data = data["heatmap_data"]
 performer_counts = data["performer_counts"]
 
+# ========== 画面UI ==========
+render_header()
+
 st.markdown("### 📉 カテゴリ別の集計結果")
 
 tab1, tab2, tab3, tab4 = st.tabs([
     "📈 年別・月別の受講回数", 
     "📊 年別の総受講回数", 
     "🕒 曜日 × 時間帯の受講傾向",
-    "🧑‍🏫 パフォーマー別の受講回数", 
+    "🏋️ パフォーマー別の受講回数", 
 ])
 
 # データが無い場合は警告して終了
@@ -106,9 +110,10 @@ with tab3:
     st.pyplot(fig3, use_container_width=False)
     
     # 時間帯の区分
-    st.write("Morning :&emsp;07:00-07:45&emsp;08:15-09:10&emsp;09:50-10:45&emsp;11:25-12:20")
-    st.write("Afternoon :&emsp;12:50-13:45&emsp;14:15-15:10&emsp;15:30-16:35")
-    st.write("Evening :&emsp;17:05-18:00&emsp;18:30-19:25&emsp;19:55-20:50&emsp;21:20-22:15")
+    st.caption("Morning :&emsp;07:00-07:45&emsp;08:15-09:10&emsp;09:50-10:45&emsp;11:25-12:20")
+    st.caption("Afternoon :&emsp;12:50-13:45&emsp;14:15-15:10&emsp;15:30-16:35")
+    st.caption("Evening :&emsp;17:05-18:00&emsp;18:30-19:25&emsp;19:55-20:50&emsp;21:20-22:15")
+    
     
 # --------------------------------------------------
 # パフォーマー別受講回数（横棒グラフ）: tab4
@@ -135,5 +140,4 @@ with tab4:
     plt.tight_layout()
     st.pyplot(fig4, use_container_width=False)
 
-st.divider()   
-st.caption("© 2025 b-mon Analyzer")
+render_footer()
