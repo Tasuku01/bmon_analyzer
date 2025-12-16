@@ -1,6 +1,6 @@
 import pandas as pd
 import streamlit as st
-from Top import render_header, render_footer
+from UI_parts import render_header, render_footer
 from configs import get_worksheet
 
 ##########################

@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import datetime
 import time
-from Top import render_header, render_footer
+from UI_parts import render_header, render_footer
 from configs import studios, times, performers, performers_shinjuku, programs, levels, intensities, get_worksheet
 from app import get_next_id
 
