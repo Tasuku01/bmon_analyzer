@@ -1,6 +1,4 @@
 import streamlit as st
-import gspread
-from google.oauth2.service_account import Credentials
 
 ##########################
 # スプレッドシート API設定
@@ -13,23 +11,11 @@ SCOPES = [
 ]
 
 # スプレッドシートID（変更しない）
-SPREADSHEET_KEY = "1utBbmZARc4NW84Kl5bC8afWeIxt0g4rC3jbQJniLH28"
+SPREADSHEET_KEY = st.secrets["SPREADSHEET_KEY"]
 
 # シート名
 WORKSHEET_NAME = "record_list"
 
-##########################
-# スプレッドシート 接続
-##########################
-def get_worksheet():
-    # streamlit secretsからサービスアカウント情報取得
-    credentials = Credentials.from_service_account_info(
-        st.secrets["gcp_service_account"],
-        scopes=SCOPES
-    )
-    gc = gspread.authorize(credentials)
-    
-    return gc.open_by_key(SPREADSHEET_KEY).worksheet(WORKSHEET_NAME)
 
 #################################
 # page_1　登録フォーム 選択肢定義
@@ -42,4 +28,3 @@ performers_shinjuku = ["DIO", "IRU", "KALN", "Kenny", "Seri", "Zero", "other"]
 programs = ["MIX1", "MIX2", "MIX3", "MIX4", "MIX5", "MIX0","k-pop", "k-pop2", "k-pop3", "k-pop4", "EDM1", "EDM2", "EDM0", "HARD", "HOUSE1", "Ad live", "Lite", "other"]
 levels = ["★" * i for i in range(6)]
 intensities = levels
-

@@ -39,6 +39,6 @@ st.divider()
 st.subheader("更新履歴")
 
 for date, msg in UPDATE_HISTORY:
-    st.write(f"{date}　{msg}")
+    st.write(f"{date}&emsp;{msg}")
 
 render_footer()
