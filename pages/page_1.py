@@ -4,7 +4,7 @@ import datetime
 import time
 from UI_parts import render_header, render_footer
 from configs import studios, times, performers, performers_shinjuku, programs, levels, intensities
-from services import get_worksheet, get_next_id
+from services import get_worksheet, get_next_id, post_to_discord
 
 ##########################
 # スプレッドシート 読み込み
@@ -27,9 +27,8 @@ df = st.session_state.df
 #######################
 render_header()
 
-st.write("[ > ]を押すとフォームが現れます")
-
 st.subheader("登録画面")
+st.write("[ > ]を押すとフォームが現れます。")
 with st.expander("登録フォーム", expanded=False):
     st.write("下記の事項を全て入力してください。")
 
@@ -77,6 +76,17 @@ with st.expander("登録フォーム", expanded=False):
             new_record = [new_id, date, studio, time_slot, final_performer, final_program, level, intensity]
             new_record = [str(v) for v in new_record]
             
+            # Discord 投稿用の辞書dictを作成
+            discord_record = {
+                "Date": date,
+                "Studio": studio,
+                "Time": time_slot,
+                "Performer": final_performer,
+                "Program": final_program,
+                "Level": level,
+                "Intensity": intensity,
+            }
+            
             # スプレッドシート に登録
             worksheet.append_row(new_record)
             
@@ -84,11 +94,18 @@ with st.expander("登録フォーム", expanded=False):
             records = worksheet.get_all_records()
             st.session_state.df = pd.DataFrame(records)
             
-            st.success("登録しました！")
-            time.sleep(1)
-            st.rerun()
+            # Discordに投稿
+            discord_ok = post_to_discord(discord_record)
             
-
+            if discord_ok:
+                st.success("登録しました！")
+                time.sleep(1)
+                st.rerun()
+            else:
+                st.warning("登録しました（Discordに投稿失敗）")
+                time.sleep(1)
+                st.rerun()
+                
 st.divider()
 
 #######################
@@ -96,6 +113,7 @@ st.divider()
 #######################
 
 st.subheader("編集・削除画面")
+st.write("[ > ]を押すとフォームが現れます。")
 with st.expander("編集・削除フォーム", expanded=False):
     
     df = st.session_state.df

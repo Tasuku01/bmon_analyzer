@@ -1,5 +1,7 @@
 # bmon_analyzer
 
+**Version:** v1.2.0
+
 Streamlit を用いて作成した、**個人利用向けのトレーニング記録管理・分析 Web アプリ**です。
 Google スプレッドシートに保存した受講記録をもとに、  
 一覧表示・集計・可視化を行い、自身の受講傾向を把握することを目的としています。
@@ -14,7 +16,7 @@ Google スプレッドシートに保存した受講記録をもとに、
 個人利用を前提としつつ、  
 **UI / データ取得 / 分析処理 / 共通ユーティリティの責務を分離**した構成になっています。
 
----
+
 
 ## 📸 スクリーンショット
 
@@ -54,6 +56,12 @@ Google スプレッドシートに保存されている受講記録を
 
 ---
 
+### 🔔 Discord 通知（登録完了時）
+
+受講記録を登録すると、**Discord Webhook を通じて自動で通知**されます。
+
+![Discord Notification](screenshots/discord_notification.png)
+
 ## ✨ 主な機能
 
 ### 📝 記録管理（page_1）
@@ -82,7 +90,12 @@ Google スプレッドシートに保存されている受講記録を
 
 ※ グラフ描画には matplotlib / seaborn を使用しています
 
----
+### 🔔 Discord 通知
+- 受講記録を登録すると、Discord の指定チャンネルに自動で通知
+- Google スプレッドシートへの登録完了後に Webhook 経由で投稿
+- 個人のモチベーション管理・振り返り用途を想定
+
+
 
 ## 🛠 使用技術
 - Python 3.10.4
@@ -125,7 +138,7 @@ streamlit run Top.py
 bmon_analyzer
 ├─ Top.py           # Streamlit エントリーポイント
 ├─ analysis.py      # 分析ロジック（集計・可視化用データ生成）
-├─ services.py      # Google スプレッドシート 接続処理
+├─ services.py      # Google スプレッドシート 接続処理・discord通知処理
 ├─ utils.py         # 共通ユーティリティ（時間帯分類）
 ├─ UI_parts.py      # 共通UI（ヘッダー・フッター等）
 ├─ configs.py       # 定数・設定値
@@ -139,6 +152,7 @@ bmon_analyzer
 │   ├─ page_1.png
 │   ├─ page_2.png
 │   └─ page_3.png
+│   └─ discord_notification.png
 └─ README.md
 ```
 
@@ -149,14 +163,43 @@ bmon_analyzer
 
 SPREADSHEET_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
-[gcp_service_account]
-type = "service_account"
-project_id = "xxxxx"
-private_key_id = "xxxxx"
-private_key = "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
-client_email = "xxxxx"
-client_id = "xxxxx"
-auth_uri = "https://accounts.google.com/o/oauth2/auth"
-token_uri = "https://oauth2.googleapis.com/token"
-auth_provider_x509_cert_url = "https://www.googleapis.com/oauth2/v1/certs"
-client_x509_cert_url = "xxxxx"
+[gcp_service_account]  
+type = "service_account"  
+project_id = "xxxxx"  
+private_key_id = "xxxxx"  
+private_key = "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"  
+client_email = "xxxxx"  
+client_id = "xxxxx"  
+auth_uri = "https://accounts.google.com/o/oauth2/auth"  
+token_uri = "https://oauth2.googleapis.com/token"  
+auth_provider_x509_cert_url = "https://www.googleapis.com/oauth2/v1/certs"  
+client_x509_cert_url = "xxxxx"  
+
+### Discord Webhook（任意）
+
+受講記録を登録した際に、Discord に通知を送信する場合は  
+以下の設定を `.streamlit/secrets.toml` に追加してください。
+
+DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/xxxxxxxx"
+
+※ `DISCORD_WEBHOOK_URL` は  
+`SPREADSHEET_KEY` の下、`[gcp_service_account]` セクションの **前** に記述してください。
+
+#### 投稿内容の通知例
+```text
+==========================
+日付: 2025/12/31
+スタジオ: SHINJUKU
+時間: 21:20-22:15
+パフォーマー: XXXXX
+プログラム: 2025_LAST
+難易度: ★★★★
+強度: ★★★★
+==========================
+```
+
+## 🗂 更新履歴
+- 2025-12-23　Discord 通知機能を追加
+- 2025-12-16　page3のレイアウト変更
+- 2025-12-03　登録した記録が保存されない不具合を修正
+- 2025-12-01　初期リリース

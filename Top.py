@@ -1,5 +1,5 @@
 import streamlit as st
-from UI_parts import render_header, render_footer
+from UI_parts import render_top_header, render_footer
 
 # ========== ページ基本設定 ==========
 st.set_page_config(
@@ -19,21 +19,23 @@ PAGES_INFO = [
 
 # ========== 更新履歴 ==========
 UPDATE_HISTORY = [
-    ("2025.12.01", "公開しました。"),
+    ("2025.12.23", "登録内容が Discord に通知されるようになりました。"),
+    ("2025.12.16", "page 3 のレイアウトを変更しました。"),
     ("2025.12.03", "登録した記録が保存されない不具合を修正しました。"),
-    ("2025.12.16", "page 3 のレイアウトを変更しました。")
+    ("2025.12.01", "公開しました。"),
 ]
 
 # ========== 画面UI ==========
-render_header()
+render_top_header()
 st.write("これはb-monsterの記録を可視化するアプリです。")
 st.write("受講結果を登録して自分の受講傾向を分析しましょう。")
 st.write("ページ構成は以下のようになっています。")
-st.write("左上の [ >> ] でページの切り替え画面が現れます。")
+#st.write("左上の [ >> ] でページの切り替え画面が現れます。")
 st.divider()
 
 for page, desc in PAGES_INFO:
     st.write(f"{page} : {desc}")
+st.write("※左上の [ >> ] でページの切り替え画面が現れます。")
     
 st.divider()
 st.subheader("更新履歴")
