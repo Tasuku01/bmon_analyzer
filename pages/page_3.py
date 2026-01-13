@@ -138,7 +138,7 @@ with tab3:
     st.caption("Morning の時間帯 :")
     st.caption("07:00-07:45&emsp;08:15-09:10&emsp;09:50-10:45&emsp;11:25-12:20")
     st.caption("Afternoon の時間帯 :")
-    st.caption("12:50-13:45&emsp;14:15-15:10&emsp;15:30-16:35")
+    st.caption("12:50-13:45&emsp;14:15-15:10&emsp;15:40-16:35")
     st.caption("Evening  の時間帯 :")
     st.caption("17:05-18:00&emsp;18:30-19:25&emsp;19:55-20:50&emsp;21:20-22:15")
     
