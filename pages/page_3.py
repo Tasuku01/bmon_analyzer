@@ -1,4 +1,5 @@
 import streamlit as st
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -36,6 +37,9 @@ monthly_counts = data["monthly_counts"]
 total_by_year = data["total_by_year"]
 heatmap_data = data["heatmap_data"]
 performer_counts = data["performer_counts"]
+level_counts = data["level_counts"]
+intensity_counts = data["intensity_counts"]
+categories = data["categories"]
 
 # ========== 画面UI ==========
 render_header()
@@ -68,6 +72,11 @@ tab3, tab4 = st.tabs([
     "🏋️ パフォーマー別の受講回数", 
 ])
 
+(tab5,) = st.tabs([
+    "難易度🎚️ と 強度💪 の分布",
+    #"💪 強度の分布",
+])
+
 ####################################################
 # 年別・月別受講回数（折れ線グラフ）: tab1
 ####################################################
@@ -98,14 +107,14 @@ with tab1:
 ####################################################
 with tab2:
     # 棒グラフの表示サイズを定義
-    fig, ax = plt.subplots(figsize=(4, 4))
+    fig, ax = plt.subplots(figsize=(6, 4))
     
     # 棒グラフの作成(x軸:Year, y軸:Count)
     ax.bar(total_by_year["Year"].astype(str), total_by_year["Count"], edgecolor = "black")
     ax.set_xlabel("Year")
     ax.set_ylabel("Count")
     
-    # 年別の総受講回数を棒グラフ上に数値で表示
+    # 年別の総受講回数を棒グラフ上に数値で表示tab
     for i, v in enumerate(total_by_year["Count"]):
         ax.text(i, v + 0.3, str(v), ha="center")
     
@@ -170,4 +179,36 @@ with tab4:
     # 横棒グラフを画面に表示
     st.pyplot(fig, use_container_width=False)
 
+####################################################
+# 難易度・強度の分布(棒グラフ): tab5
+####################################################
+with tab5:
+    
+    x = np.arange(len(categories))
+    
+    # 棒の太さ
+    width = 0.35
+    
+    # 棒グラフの作成
+    fig, ax = plt.subplots(figsize=(5,4))
+    ax.bar(x - width / 2, level_counts.values, width, label="Level", edgecolor="black")
+    ax.bar(x + width / 2, intensity_counts.values, width, label="Intensity", edgecolor="black")
+    
+    ax.set_xticks(x)
+    ax.set_xticklabels(categories)
+    ax.set_xlabel("Level and Intensity")
+    ax.set_ylabel("Count")
+    ax.legend()
+    
+    # 件数ラベルを追加
+    for i in range(len(categories)):
+        ax.text(x[i] - width / 2, level_counts.values[i] + 0.3, int(level_counts.values[i]), ha="center", fontsize=9)
+        ax.text(x[i] + width / 2, intensity_counts.values[i] + 0.3, int(intensity_counts.values[i]), ha="center", fontsize=9)
+    
+    plt.tight_layout()
+    st.pyplot(fig, use_container_width=False)
+    
+    # 時間帯の区分
+    st.caption("※ N.A は 通常のプログラム以外のもの。Ad live やイベントプログラム等。")
+        
 render_footer()

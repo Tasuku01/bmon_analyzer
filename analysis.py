@@ -62,6 +62,26 @@ def load_and_analyze(df: pd.DataFrame) -> dict:
         index=time_order, columns=weekday_order, fill_value=0
     )
     
+    # 難易度(Level)と強度(Intensity)を文字列化し、欠損・空白を N.A に統一
+    level_series = df["Level"].fillna("N.A").replace("", "N.A").astype(str)
+    intensity_series = df["Intensity"].fillna("N.A").replace("", "N.A").astype(str)
+        
+    # 難易度と強度の並び順を保証(★～★★★★★, N.Aを最後に並べる)
+    level_order = sorted([lv for lv in level_series.unique() if lv != "N.A"], key=len) + ["N.A"]
+    intensity_order = sorted([In for In in intensity_series.unique() if In != "N.A"], key=len) + ["N.A"]
+    
+    #カテゴリ順に並べる
+    categories = sorted(
+        set(level_series.unique()) | set(intensity_series.unique()), 
+        key=lambda x: (x == "N.A", len(x))
+    )
+    
+    # 難易度別の受講回数を集計
+    level_counts = level_series.value_counts().reindex(level_order).fillna(0)
+        
+    # 強度別の受講回数を集計
+    intensity_counts = intensity_series.value_counts().reindex(intensity_order).fillna(0)
+    
     return {
         "df": df,
         "monthly_counts": monthly_counts,
@@ -69,4 +89,7 @@ def load_and_analyze(df: pd.DataFrame) -> dict:
         "latest_month": latest_month,
         "heatmap_data": heatmap_data,
         "performer_counts": performer_counts,
+        "level_counts": level_counts,
+        "intensity_counts": intensity_counts,
+        "categories": categories,
     }
