@@ -34,7 +34,7 @@ with st.expander("登録フォーム", expanded=False):
 
     # 動的に動く部分
     input_date = st.date_input("受講日", value=datetime.date.today(), key="create_date")
-    studio = st.selectbox("スタジオ", studios, index=2, key="create_studio")
+    studio = st.selectbox("スタジオ", studios, index=3, key="create_studio")
     time_slot = st.selectbox("受講時間", times, key="create_time")
 
     if studio == "SHINJUKU":
