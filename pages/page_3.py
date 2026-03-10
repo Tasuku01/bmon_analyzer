@@ -129,10 +129,10 @@ with tab2:
 ####################################################
 with tab3:
     # ヒートマップの表示サイズを定義
-    fig, ax = plt.subplots(figsize=(6, 4))
+    fig, ax = plt.subplots(figsize=(7, 3))
         
     # ヒートマップの描画(x軸:Day of Week, y軸:Time of Period)
-    sns.heatmap(heatmap_data, annot=True, fmt="d", cmap="OrRd", cbar=True, linewidths=0.5, ax=ax)
+    sns.heatmap(heatmap_data, annot=True, fmt="d", cmap="OrRd", cbar=True, linewidths=0.8, linecolor="lightgray", ax=ax)
     ax.set_xlabel("Day of Week")
     ax.set_ylabel("Time of Period")
     ax.set_yticklabels(ax.get_yticklabels(), rotation=0)

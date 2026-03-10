@@ -10,5 +10,4 @@ def classify_time_period(t):
         return "Afternoon"
     elif 17 <= hour < 23:
         return "Evening"
-    else:
-        return "N.A"
+    

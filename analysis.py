@@ -55,7 +55,7 @@ def load_and_analyze(df: pd.DataFrame) -> dict:
     weekday_order = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun",]
 
     # 可視化のための時間帯を定義(N.Aは不明を表す)
-    time_order = ["Morning", "Afternoon", "Evening", "N.A"]
+    time_order = ["Morning", "Afternoon", "Evening"]
 
     # ヒートマップ（曜日 × 時間帯）の集計
     heatmap_data = pd.crosstab(df["TimePeriod"], df["Weekday"]).reindex(
